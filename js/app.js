@@ -12,21 +12,27 @@ const KEY="rhhs-ai-smart-staff-v1";
 const o=(en,fr,ar)=>({en,fr,ar});
 
 /* ---------- interface text ---------- */
+/* ===== TEXT DICTIONARY: every interface text in 3 languages, always o("English","Français","العربية") ===== */
 const T={
+  /* ---- Top bar and school name ---- */
 tag:o("Learn · Prompt · Practice · Pledge","Apprendre · Formuler · Pratiquer · S'engager","تعلّم · اكتب · تدرّب · التزم"),
 school:o("Rafic Hariri High School","Rafic Hariri High School","ثانوية رفيق الحريري"),
+  /* ---- Welcome page: title, introduction and Get Started button ---- */
 welcomeT:o("Welcome to Your AI Journey!","Bienvenue dans votre parcours IA !","مرحباً بك في رحلتك مع الذكاء الاصطناعي!"),
 welcomeLead:o("Discover how Artificial Intelligence can enhance your daily work and support your professional growth.","Découvrez comment l'intelligence artificielle peut enrichir votre travail quotidien et soutenir votre développement professionnel.","اكتشف كيف يمكن للذكاء الاصطناعي أن يُثري عملك اليومي ويدعم نموّك المهني."),
 welcomeS:o("7 interactive learning stations. Learn by doing, earn badges, and receive your certificate upon completion.","7 étapes d'apprentissage interactives. Apprenez en pratiquant, gagnez des badges et recevez votre certificat à la fin du parcours.","٧ محطات تعلّم تفاعلية. تعلّم بالممارسة، واجمع الشارات، واحصل على شهادتك عند الإتمام."),
 getStarted:o("Get Started","Commencer","ابدأ الآن"),
+  /* ---- Welcome page: the 3 section titles and helper lines ---- */
 sec1:o("Personal Information","Informations personnelles","المعلومات الشخصية"),
 sec2:o("Your AI Experience","Votre expérience de l'IA","خبرتك في الذكاء الاصطناعي"),
 sec3:o("Begin Your Journey","Commencez votre parcours","ابدأ رحلتك"),
 roleH:o("Please select your role:","Veuillez sélectionner votre fonction :","يرجى اختيار وظيفتك:"),
 divH:o("Please select your division:","Veuillez sélectionner votre section :","يرجى اختيار قسمك:"),
 confH:o("Rate your confidence on a scale of 1 to 5:","Évaluez votre niveau de confiance de 1 à 5 :","قيّم مستوى ثقتك من ١ إلى ٥:"),
+  /* ---- Welcome page: notes under the Start button ---- */
 note1:o("Your progress is automatically saved on this device.","Votre progression est automatiquement enregistrée sur cet appareil.","يُحفظ تقدّمك تلقائياً على هذا الجهاز."),
 note2:o("Upon completing all 7 stations, your final results will be submitted to the school through the form in Station 7.","Une fois les 7 étapes terminées, vos résultats finaux seront transmis à l'école via le formulaire de l'étape 7.","عند إتمام المحطات السبع، تُرسَل نتائجك النهائية إلى المدرسة عبر النموذج في المحطة ٧."),
+  /* ---- Welcome page: form labels and choices ---- */
 name:o("Full Name","Nom complet","الاسم الكامل"),
 namePh:o("Enter your full name.","Saisissez votre nom complet.","أدخل اسمك الكامل."),
 role:o("Your Role","Votre fonction","وظيفتك"),
@@ -35,8 +41,10 @@ choose:o("Choose…","Choisir…","اختر…"),
 usage:o("How often do you currently use AI tools?","À quelle fréquence utilisez-vous actuellement des outils d'IA ?","كم مرة تستخدم أدوات الذكاء الاصطناعي حالياً؟"),
 conf:o("How confident are you in writing effective AI prompts?","Dans quelle mesure êtes-vous à l'aise pour rédiger des prompts efficaces ?","ما مدى ثقتك في كتابة أوامر فعّالة للذكاء الاصطناعي؟"),
 low:o("Not confident","Pas à l'aise","غير واثق"),high:o("Very confident","Très à l'aise","واثق جداً"),
+  /* ---- Welcome page: Start button and missing-information message ---- */
 start:o("Start My Journey","Commencer mon parcours","ابدأ رحلتي"),
 fill:o("Please enter your full name and select your role and division.","Veuillez saisir votre nom complet et sélectionner votre fonction et votre section.","يرجى إدخال اسمك الكامل واختيار وظيفتك وقسمك."),
+  /* ---- Home page (journey map): greeting, progress and stats ---- */
 hello:o("Hello","Bonjour","مرحباً"),
 heroS:o("Keep going, one station at a time.","Continuez, une étape à la fois.","تابع، محطة تلو الأخرى."),
 heroDone:o("Journey complete. Well done!","Parcours terminé. Bravo !","اكتملت الرحلة. أحسنت!"),
@@ -44,6 +52,7 @@ cont:o("Continue","Continuer","تابع"),
 of7:o("stations","étapes","محطات"),
 badgesN:o("badges","badges","شارات"),
 bestScore:o("Test","Test","الاختبار"),
+  /* ---- Station cards and navigation ---- */
 station:o("Station","Étape","المحطة"),
 done:o("Completed","Terminé","مكتملة"),
 go:o("Start","Commencer","ابدأ"),
@@ -51,22 +60,26 @@ resume:o("In progress","En cours","قيد الإنجاز"),
 next:o("Next station","Étape suivante","المحطة التالية"),
 home:o("Journey map","Carte du parcours","خريطة الرحلة"),
 mySpace:o("My space","Mon espace","مساحتي"),
+  /* ---- Activity feedback: correct / wrong / try again / check ---- */
 correct:o("Correct!","Correct !","صحيح!"),
 notQuite:o("Not quite.","Pas tout à fait.","ليس تماماً."),
 right:o("right","justes","صحيحة"),
 retry:o("Try again","Réessayer","حاول مجدداً"),
 check:o("Check","Vérifier","تحقّق"),
 selected:o("selected","sélectionnés","محدّدة"),
+  /* ---- Activity messages: privacy & hallucination check, matching, badge earned ---- */
 tokTry:o("Not yet. Look again: green = found, red = not needed, dashed = missed.","Pas encore. Vert = trouvé, rouge = inutile, pointillé = oublié.","ليس بعد. الأخضر = صحيح، الأحمر = غير مطلوب، المتقطّع = فاتك."),
 matchOk:o("Perfect match!","Parfait !","مطابقة تامة!"),
 matchNo:o("Some answers need another look (in red).","Certaines réponses sont à revoir (en rouge).","بعض الإجابات تحتاج إلى مراجعة (بالأحمر)."),
 stationDone:o("Station complete! Badge earned:","Étape terminée ! Badge obtenu :","اكتملت المحطة! حصلت على شارة:"),
+  /* ---- Copy and save buttons (Prompt Lab, library, My space) ---- */
 copied:o("Copied!","Copié !","تم النسخ!"),
 copyFail:o("Select the text and copy it manually.","Sélectionnez le texte et copiez-le.","حدّد النص وانسخه يدوياً."),
 copy:o("Copy","Copier","نسخ"),
 save:o("Save to My prompts","Enregistrer dans Mes prompts","احفظ في أوامري"),
 savedT:o("Saved to My prompts","Enregistré dans Mes prompts","تم الحفظ في أوامري"),
 del:o("Delete","Supprimer","حذف"),
+  /* ---- Prompt Lab (Station 4): builder preview and makeover ---- */
 preview:o("Your prompt","Votre prompt","أمرك"),
 previewEmpty:o("Fill the boxes or tap a suggestion…","Remplissez les cases ou touchez une suggestion…","املأ الخانات أو اضغط على اقتراح…"),
 strength:o("Prompt strength","Force du prompt","قوة الأمر"),
@@ -74,10 +87,12 @@ mkPh:o("Rewrite it here using C.R.A.F.T.…","Réécrivez-le ici avec C.R.A.F.T.
 model:o("See a model answer","Voir un modèle","شاهد نموذجاً"),
 score:o("Score","Score","النتيجة"),
 mkTip:o("Aim for at least 3 of 5.","Visez au moins 3 sur 5.","اهدف إلى ٣ من ٥ على الأقل."),
+  /* ---- Prompt library (Station 5): filters, search, personalise ---- */
 all:o("All","Tous","الكل"),
 search:o("Search prompts…","Rechercher…","ابحث عن أمر…"),
 makeMine:o("Make it mine","Personnaliser","خصّصه لي"),
 noRes:o("No prompt matches.","Aucun prompt trouvé.","لا توجد نتائج."),
+  /* ---- Final test (Station 6): intro, questions, result ---- */
 testIntro:o("13 questions · instant feedback · 80% to pass","13 questions · correction immédiate · 80 % pour réussir","١٣ سؤالاً · تصحيح فوري · النجاح بنسبة ٨٠٪"),
 testStart:o("Start the test","Commencer le test","ابدأ الاختبار"),
 q:o("Question","Question","السؤال"),
@@ -89,27 +104,33 @@ passS:o("Your certificate is waiting in Station 7.","Votre certificat vous atten
 failS:o("You need 11 of 13. Review and try again.","Il faut 11 sur 13. Révisez et réessayez.","تحتاج إلى ١١ من ١٣. راجع وحاول مجدداً."),
 best:o("Best score","Meilleur score","أفضل نتيجة"),
 goCert:o("Go to my certificate","Aller à mon certificat","اذهب إلى شهادتي"),
+  /* ---- Station 7: Responsible AI Pledge ---- */
 pledgeT:o("RHHS Responsible AI Pledge","Engagement RHHS pour une IA responsable","تعهّد ثانوية رفيق الحريري للاستخدام المسؤول للذكاء الاصطناعي"),
 pledgeH:o("Tick each promise.","Cochez chaque engagement.","ضع علامة على كل تعهّد."),
+  /* ---- Station 7: reflection, confidence after, app rating ---- */
 reflT:o("Reflect","Réfléchir","تأمّل"),
 reflQ:o("One way I will use AI next week…","Une façon dont j'utiliserai l'IA la semaine prochaine…","طريقة سأستخدم بها الذكاء الاصطناعي الأسبوع المقبل…"),
 confAfter:o("Now, how confident are you writing prompts?","Maintenant, êtes-vous à l'aise pour écrire des prompts ?","الآن، ما مدى ثقتك في كتابة الأوامر؟"),
 before:o("Before","Avant","قبل"),after:o("After","Après","بعد"),
 rateT:o("Rate this app","Notez cette application","قيّم هذا التطبيق"),
 suggPh:o("One suggestion to improve it (optional)","Une suggestion pour l'améliorer (facultatif)","اقتراح لتحسينه (اختياري)"),
+  /* ---- Station 7: certificate (locked messages, create, save) ---- */
 certT:o("Your certificate","Votre certificat","شهادتك"),
 lockTest:o("Pass the final test (Station 6) to unlock your certificate.","Réussissez le test final (étape 6) pour débloquer votre certificat.","انجح في الاختبار النهائي (المحطة ٦) لفتح شهادتك."),
 lockPledge:o("Tick all 5 pledge promises to unlock your certificate.","Cochez les 5 engagements pour débloquer votre certificat.","ضع علامة على التعهّدات الخمسة لفتح شهادتك."),
 certMake:o("Create my certificate","Créer mon certificat","أنشئ شهادتي"),
 certSave:o("Save as image","Enregistrer l'image","احفظها كصورة"),
 certHint:o("Tip: you can also long-press (phone) or right-click (computer) the certificate to save it.","Astuce : appui long (téléphone) ou clic droit (ordinateur) sur le certificat pour l'enregistrer.","نصيحة: يمكنك أيضاً الضغط مطوّلاً (الهاتف) أو النقر بزر الفأرة الأيمن (الحاسوب) على الشهادة لحفظها."),
+  /* ---- Station 7: send results to the Google Form ---- */
 sendT:o("Send my results","Envoyer mes résultats","أرسل نتائجي"),
 sendH:o("Your answers will be filled in automatically. Open the form, check them, then press Submit.","Vos réponses seront remplies automatiquement. Ouvrez le formulaire, vérifiez-les, puis cliquez sur Envoyer.","ستُملأ إجاباتك تلقائياً. افتح النموذج وتحقّق منها ثم اضغط إرسال."),
 openForm:o("Open the form (answers filled in)","Ouvrir le formulaire (réponses remplies)","افتح النموذج (الإجابات معبّأة)"),
 formSoon:o("The form link will be added by the IT Department.","Le lien du formulaire sera ajouté par le département informatique.","سيضيف قسم تكنولوجيا المعلومات رابط النموذج قريباً."),
 copyAll:o("Copy my answers","Copier mes réponses","انسخ إجاباتي"),
+  /* ---- Results summary labels (Station 7 box; first line partly unused) ---- */
 lName:o("Name","Nom","الاسم"),lRole:o("Role","Fonction","الوظيفة"),lDiv:o("Division","Section","القسم"),lScore:o("Test score","Score au test","نتيجة الاختبار"),lConf:o("Confidence","Confiance","الثقة"),lRate:o("App rating","Note de l'application","تقييم التطبيق"),lRefl:o("Reflection","Réflexion","التأمّل"),lSugg:o("Suggestion","Suggestion","الاقتراح"),
 lCB:o("Confidence before (1–5)","Confiance avant (1–5)","الثقة قبل (١–٥)"),lCA:o("Confidence after (1–5)","Confiance après (1–5)","الثقة بعد (١–٥)"),lRS:o("Reflection and suggestion","Réflexion et suggestion","التأمّل والاقتراح"),
+  /* ---- My space: badges, prompts, favourites, glossary, profile, reset ---- */
 myBadges:o("My badges","Mes badges","شاراتي"),
 myPrompts:o("My prompts","Mes prompts","أوامري"),
 favs:o("Favourite prompts","Prompts favoris","الأوامر المفضّلة"),
@@ -120,27 +141,34 @@ profile:o("My profile","Mon profil","ملفي"),
 reset:o("Reset my progress","Réinitialiser ma progression","إعادة ضبط تقدّمي"),
 resetSure:o("Yes, erase everything","Oui, tout effacer","نعم، احذف كل شيء"),
 cancel:o("Cancel","Annuler","إلغاء"),
+  /* ---- Saved-progress note (My space) ---- */
 local:o("Your progress is automatically saved on this device. Upon completing all 7 stations, your final results will be submitted to the school through the form in Station 7.","Votre progression est automatiquement enregistrée sur cet appareil. Une fois les 7 étapes terminées, vos résultats finaux seront transmis à l'école via le formulaire de l'étape 7.","يُحفظ تقدّمك تلقائياً على هذا الجهاز. عند إتمام المحطات السبع، تُرسَل نتائجك النهائية إلى المدرسة عبر النموذج في المحطة ٧."),
+  /* ---- Certificate preview page (#cert-preview, for the Principal's choice) ---- */
 previewMode:o("Certificate preview (for the Principal's decision)","Aperçu du certificat (choix de la Direction)","معاينة الشهادة (لقرار الإدارة)"),
 sigOpt:o("Signature option","Option de signature","خيار التوقيع"),
 sigP:o("Principal","Direction","المديرة"),sigI:o("IT Department","Département informatique","قسم تكنولوجيا المعلومات"),sigB:o("Both","Les deux","كلاهما"),
 sample:o("Sample Staff Member","Exemple de membre du personnel","اسم موظف تجريبي"),
+  /* ---- Certificate wording and Principal's name/title ---- */
 certTitle:o("Certificate of Completion","Certificat de réussite","شهادة إتمام"),
 certThis:o("This certifies that","Ce certificat atteste que","تشهد ثانوية رفيق الحريري بأنّ"),
 certDid:o("has successfully completed","a suivi avec succès le programme","قد أتمّ بنجاح برنامج"),
 certSub:o("Smart and responsible use of AI · Prompt engineering","Usage intelligent et responsable de l'IA · Ingénierie de prompt","الاستخدام الذكي والمسؤول للذكاء الاصطناعي · هندسة الأوامر"),
 pName:o("Mrs. Nadine Zeidan El Hariri","Mme Nadine Zeidan El Hariri","السيدة نادين زيدان الحريري"),
 pTitle:o("Principal","Directrice","المديرة"),
+  /* ---- UNUSED: old illustration texts (safe to keep or delete) ---- */
 bubble:o("Let's try!","On essaie !","لنجرّب!"),
 board:o("= a great prompt","= un super prompt","= أمر ممتاز"),
+  /* ---- IT team note label on each station ---- */
 coachL:o("A note from the IT team","Un mot de l'équipe informatique","ملاحظة من فريق تكنولوجيا المعلومات"),
+  /* ---- Footer ---- */
 footHand:o("Made with care for RHHS Staff","Conçu avec soin pour le personnel de RHHS","صُمّم بعناية لفريق ثانوية رفيق الحريري"),
+  /* ---- UNUSED: old laptop picture texts (safe to keep or delete) ---- */
 sceneAlt:o("A laptop showing a C.R.A.F.T. prompt and the AI answer","Un ordinateur portable montrant un prompt C.R.A.F.T. et la réponse de l'IA","حاسوب محمول يعرض أمراً بمعادلة C.R.A.F.T. وإجابة الذكاء الاصطناعي"),
 aiName:o("AI assistant","Assistant IA","المساعد الذكي"),
 aiReply:o("Here is your 45-minute lesson plan:","Voici votre plan de cours de 45 minutes :","إليك خطة الدرس لمدة ٤٥ دقيقة:"),
+  /* ---- Footer: app name and department ---- */
 footer:o("RHHS AI Smart Staff | IT Department","RHHS AI Smart Staff | Département informatique","RHHS AI Smart Staff | قسم تكنولوجيا المعلومات")
 };
-
 const ROLES=[{k:"teacher",n:o("Teacher","Enseignant(e)","معلّم/ة")},{k:"acad",n:o("Academic Administrator","Administrateur pédagogique","إداري أكاديمي")},{k:"admin",n:o("Administrative Staff","Personnel administratif","موظف إداري")}];
 const DIVS=[o("Administrative","Administration","الإدارة"),o("Preschool","Préscolaire","الروضة"),o("Elementary","Élémentaire","المرحلة الابتدائية"),o("Intermediate","Intermédiaire","المرحلة المتوسطة"),o("Secondary","Secondaire","المرحلة الثانوية"),o("Technical","Technique","القسم التقني")];
 const USE=[o("Never","Jamais","أبداً"),o("Sometimes","Parfois","أحياناً"),o("Daily","Tous les jours","يومياً")];
