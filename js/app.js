@@ -1,7 +1,7 @@
 {
 const LOGO=window.RHHS_LOGO||"img/logo.webp";
-/* Paste the Microsoft Form link between the quotes when it is ready */
-const FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSe5V2wAqsj3595FfdxMIRyyNc0nGe5q1_57r9QW9kAJJkdcDg/viewform";
+/* Microsoft Form link */
+const FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLScjcy6_--KL1Dd3pdhuInsJnRk22SfzcA75VevF28wKzO7THg/viewform";
 /* Google Form question codes (from the pre-filled link) */
 const FORM_FIELDS={name:"entry.167735417",role:"entry.1443241024",division:"entry.1809355937",score:"entry.2032403101",confBefore:"entry.355775845",confAfter:"entry.368849381",rating:"entry.953189319",reflection:"entry.1984909038"};
 /* Must match the Role options in the form exactly */
