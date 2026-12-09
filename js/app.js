@@ -1,6 +1,6 @@
 {
 const LOGO=window.RHHS_LOGO||"img/logo.webp";
-/* Microsoft Form link */
+/* Google Form link */
 const FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLScjcy6_--KL1Dd3pdhuInsJnRk22SfzcA75VevF28wKzO7THg/viewform";
 /* Google Form question codes (from the pre-filled link) */
 const FORM_FIELDS={name:"entry.167735417",role:"entry.1443241024",division:"entry.1809355937",score:"entry.2032403101",confBefore:"entry.355775845",confAfter:"entry.368849381",rating:"entry.953189319",reflection:"entry.1984909038"};
