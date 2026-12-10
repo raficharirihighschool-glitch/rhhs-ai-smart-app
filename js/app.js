@@ -1,9 +1,10 @@
 {
 const LOGO=window.RHHS_LOGO||"img/logo.webp";
-/* Google Form link */
+/*Google Form link */
 const FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLScjcy6_--KL1Dd3pdhuInsJnRk22SfzcA75VevF28wKzO7THg/viewform";
 /* Google Form question codes (from the pre-filled link) */
-const FORM_FIELDS={name:"entry.780174685",role:"entry.730945465",division:"entry.663423725",score:"entry.367422004",confBefore:"entry.862604846",confAfter:"entry.595037738",rating:"entry.1415350407",reflection:"entry.1048478252"};/* Must match the Role options in the form exactly */
+const FORM_FIELDS={name:"entry.780174685",role:"entry.730945465",division:"entry.663423725",score:"entry.367422004",confBefore:"entry.862604846",confAfter:"entry.595037738",rating:"entry.1415350407",reflection:"entry.1048478252"};
+/* Must match the Role options in the form exactly */
 const FORM_ROLE={teacher:"Teacher",acad:"Academic Admin",admin:"Administrative Staff"};
 /* Certificate signature for staff: "principal", "it" or "both" */
 const CERT_SIGN="both";
@@ -11,7 +12,6 @@ const KEY="rhhs-ai-smart-staff-v1";
 const o=(en,fr,ar)=>({en,fr,ar});
 
 /* ---------- interface text ---------- */
-/* ===== TEXT DICTIONARY: every interface text in 3 languages, always o("English","Français","العربية") ===== */
 const T={
   /* ---- Top bar and school name ---- */
 tag:o("Learn · Prompt · Practice · Pledge","Apprendre · Formuler · Pratiquer · S'engager","تعلّم · اكتب · تدرّب · التزم"),
@@ -30,7 +30,7 @@ divH:o("Please select your division:","Veuillez sélectionner votre section :","
 confH:o("Rate your confidence on a scale of 1 to 5:","Évaluez votre niveau de confiance de 1 à 5 :","قيّم مستوى ثقتك من ١ إلى ٥:"),
   /* ---- Welcome page: notes under the Start button ---- */
 note1:o("Your progress is automatically saved on this device.","Votre progression est automatiquement enregistrée sur cet appareil.","يُحفظ تقدّمك تلقائياً على هذا الجهاز."),
-note2:o("Upon completing all 7 stations, your final results will be submitted to the school through the form in Station 7.","Une fois les 7 étapes terminées, vos résultats finaux seront transmis à l'école via le formulaire de l'étape 7.","عند إتمام المحطات السبع، تُرسَل نتائجك النهائية إلى المدرسة عبر النموذج في المحطة ٧."),
+note2:o("When you create your certificate in Station 7, your results are sent to the school automatically.","Lorsque vous créez votre certificat à l'étape 7, vos résultats sont envoyés automatiquement à l'école.","عند إنشاء شهادتك في المحطة ٧، تُرسَل نتائجك إلى المدرسة تلقائياً."),
   /* ---- Welcome page: form labels and choices ---- */
 name:o("Full Name","Nom complet","الاسم الكامل"),
 namePh:o("Enter your full name.","Saisissez votre nom complet.","أدخل اسمك الكامل."),
@@ -126,6 +126,11 @@ sendH:o("Your answers will be filled in automatically. Open the form, check them
 openForm:o("Open the form (answers filled in)","Ouvrir le formulaire (réponses remplies)","افتح النموذج (الإجابات معبّأة)"),
 formSoon:o("The form link will be added by the IT Department.","Le lien du formulaire sera ajouté par le département informatique.","سيضيف قسم تكنولوجيا المعلومات رابط النموذج قريباً."),
 copyAll:o("Copy my answers","Copier mes réponses","انسخ إجاباتي"),
+  /* ---- Station 7: automatic sending of results ---- */
+lockRate:o("Rate the app above to unlock your certificate.","Notez l'application ci-dessus pour débloquer votre certificat.","قيّم التطبيق في الأعلى لفتح شهادتك."),
+sentOk:o("Your results have been sent to the school. Thank you!","Vos résultats ont été envoyés à l'école. Merci !","تم إرسال نتائجك إلى المدرسة. شكراً لك!"),
+sentFail:o("Your results could not be sent. Check your internet connection.","Vos résultats n'ont pas pu être envoyés. Vérifiez votre connexion internet.","تعذّر إرسال نتائجك. تحقّق من اتصالك بالإنترنت."),
+sendAgain:o("Try again","Réessayer","حاول مجدداً"),
   /* ---- Results summary labels (Station 7 box; first line partly unused) ---- */
 lName:o("Name","Nom","الاسم"),lRole:o("Role","Fonction","الوظيفة"),lDiv:o("Division","Section","القسم"),lScore:o("Test score","Score au test","نتيجة الاختبار"),lConf:o("Confidence","Confiance","الثقة"),lRate:o("App rating","Note de l'application","تقييم التطبيق"),lRefl:o("Reflection","Réflexion","التأمّل"),lSugg:o("Suggestion","Suggestion","الاقتراح"),
 lCB:o("Confidence before (1–5)","Confiance avant (1–5)","الثقة قبل (١–٥)"),lCA:o("Confidence after (1–5)","Confiance après (1–5)","الثقة بعد (١–٥)"),lRS:o("Reflection and suggestion","Réflexion et suggestion","التأمّل والاقتراح"),
@@ -141,7 +146,7 @@ reset:o("Reset my progress","Réinitialiser ma progression","إعادة ضبط �
 resetSure:o("Yes, erase everything","Oui, tout effacer","نعم، احذف كل شيء"),
 cancel:o("Cancel","Annuler","إلغاء"),
   /* ---- Saved-progress note (My space) ---- */
-local:o("Your progress is automatically saved on this device. Upon completing all 7 stations, your final results will be submitted to the school through the form in Station 7.","Votre progression est automatiquement enregistrée sur cet appareil. Une fois les 7 étapes terminées, vos résultats finaux seront transmis à l'école via le formulaire de l'étape 7.","يُحفظ تقدّمك تلقائياً على هذا الجهاز. عند إتمام المحطات السبع، تُرسَل نتائجك النهائية إلى المدرسة عبر النموذج في المحطة ٧."),
+local:o("Your progress is automatically saved on this device. When you create your certificate in Station 7, your results are sent to the school automatically.","Votre progression est automatiquement enregistrée sur cet appareil. Lorsque vous créez votre certificat à l'étape 7, vos résultats sont envoyés automatiquement à l'école.","يُحفظ تقدّمك تلقائياً على هذا الجهاز. عند إنشاء شهادتك في المحطة ٧، تُرسَل نتائجك إلى المدرسة تلقائياً."),
   /* ---- Certificate preview page (#cert-preview, for the Principal's choice) ---- */
 previewMode:o("Certificate preview (for the Principal's decision)","Aperçu du certificat (choix de la Direction)","معاينة الشهادة (لقرار الإدارة)"),
 sigOpt:o("Signature option","Option de signature","خيار التوقيع"),
@@ -168,6 +173,7 @@ aiReply:o("Here is your 45-minute lesson plan:","Voici votre plan de cours de 45
   /* ---- Footer: app name and department ---- */
 footer:o("RHHS AI Smart Staff | IT Department","RHHS AI Smart Staff | Département informatique","RHHS AI Smart Staff | قسم تكنولوجيا المعلومات")
 };
+
 const ROLES=[{k:"teacher",n:o("Teacher","Enseignant(e)","معلّم/ة")},{k:"acad",n:o("Academic Administrator","Administrateur pédagogique","إداري أكاديمي")},{k:"admin",n:o("Administrative Staff","Personnel administratif","موظف إداري")}];
 const DIVS=[o("Administrative","Administration","الإدارة"),o("Preschool","Préscolaire","الروضة"),o("Elementary","Élémentaire","المرحلة الابتدائية"),o("Intermediate","Intermédiaire","المرحلة المتوسطة"),o("Secondary","Secondaire","المرحلة الثانوية"),o("Technical","Technique","القسم التقني")];
 const USE=[o("Never","Jamais","أبداً"),o("Sometimes","Parfois","أحياناً"),o("Daily","Tous les jours","يومياً")];
@@ -411,6 +417,7 @@ const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg
 /* ---------- state ---------- */
 let S={};
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+if(S.sendSt==="sending")S.sendSt=null;
 S.lang=S.lang||"en";S.ans=S.ans||{};S.saved=S.saved||[];S.fav=S.fav||[];S.badges=S.badges||{};S.b=S.b||{};S.mk=S.mk||{};S.pledge=S.pledge||[];
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const t=k=>T[k]?(T[k][S.lang]??T[k].en):k;
@@ -580,8 +587,8 @@ function vS7(){const s=ST[6];const P=S.profile;const allP=PLEDGE.every((_,i)=>S.
  let cert;
  if(!(S.test&&S.test.pass))cert=`<div class="lock">${ic("lock")}<span>${t("lockTest")} <a href="#s6">${L(ST[5].t)}</a></span></div>`;
  else if(!allP)cert=`<div class="lock">${ic("lock")}<span>${t("lockPledge")}</span></div>`;
- else cert=`${S.certAt?"":`<button class="btn gold" data-do="cmake">${t("certMake")}</button>`}<div id="certout"></div>`;
- const sum=[[t("lName"),P.name],[t("lRole"),roleName(P.role)],[t("lDiv"),L(DIVS[P.div])],[t("lScore"),S.test?`${S.test.best}/13`:"—"],[t("lCB"),String(P.conf)],[t("lCA"),S.confA?String(S.confA):"—"],[t("lRate"),S.rate?`${S.rate}/5`:"—"],[t("lRS"),rsText()]];
+ else if(!S.rate)cert=`<div class="lock">${ic("lock")}<span>${t("lockRate")}</span></div>`;
+ else cert=`${S.certAt?"":`<button class="btn gold" data-do="cmake">${t("certMake")}</button>`}<div id="certout"></div><div id="sendst">${sendStatus()}</div>`;
  return stHead(s)+
  `<section class="card ${allP?"done":""}"><div class="hd"><span class="num">${allP?ic("check"):num(1)}</span><h3>${t("pledgeT")}</h3></div><p class="hint">${t("pledgeH")}</p>${pl}</section>`+
  `<section class="card"><div class="hd"><span class="num">${num(2)}</span><h3>${t("reflT")}</h3></div>
@@ -591,9 +598,7 @@ function vS7(){const s=ST[6];const P=S.profile;const allP=PLEDGE.every((_,i)=>S.
  <label class="f">${t("rateT")}</label>${stars(S.rate||0)}
  <textarea id="sugg" data-do="txt" data-k="sugg" placeholder="${esc(t("suggPh"))}" style="margin-top:10px">${esc(S.sugg||"")}</textarea></section>`+
  `<section class="card ${S.certAt?"done":""}"><div class="hd"><span class="num">${S.certAt?ic("check"):num(3)}</span><h3>${t("certT")}</h3></div>${cert}</section>`+
- `<section class="card"><div class="hd"><span class="num">${num(4)}</span><h3>${t("sendT")}</h3></div><p class="hint">${t("sendH")}</p>
- <dl class="sum" id="sum">${sum.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>
- <div class="row"><button class="btn ghost sm" data-do="sumcopy">${ic("copy")} ${t("copyAll")}</button>${FORM_URL?`<a class="btn sm" id="formlink" href="${esc(formLink())}" target="_blank" rel="noopener">${t("openForm")}</a>`:`<span class="sub">${t("formSoon")}</span>`}</div></section>`+stFoot(s)}
+ stFoot(s)}
 
 function vMe(){const P=S.profile;
  return `<a class="back" href="#home">${ic(S.lang==="ar"?"fwd":"back")} ${t("home")}</a><h1 style="margin-bottom:16px">${t("mySpace")}</h1>
@@ -659,6 +664,7 @@ function render(){
  if(!S.profile){app.innerHTML=vOnboard()+foot();typeTitle();return}
  app.innerHTML=(VIEWS[r]||vHome)()+foot();
  if(r==="s7"&&S.certAt&&document.getElementById("certout"))showCert(false);
+ if(r==="s7"&&S.certAt&&!S.sentAt&&!S.sendSt)sendResults();
 }
 const foot=()=>`<p class="foot"><span class="hand">${t("footHand")}</span>${t("footer")}<br>${t("tag")}</p>`;
 function rerender(){const y=scrollY;render();scrollTo(0,y)}
@@ -701,6 +707,7 @@ document.addEventListener("click",e=>{
  case "resetno":resetAsk=false;rerender();break;
  case "resetyes":{const lang=S.lang;S={lang,ans:{},saved:[],fav:[],badges:{},b:{},mk:{},pledge:[]};resetAsk=false;save();location.hash="home";render();break}
  case "psig":prevSign=d.v;rerender();break;
+ case "sendagain":S.sendSt=null;save();sendResults();break;
  }
 });
 function keepDraft2(){const nm=document.getElementById("nm"),dv=document.getElementById("dv");S.draft=S.draft||{};if(nm)S.draft.name=nm.value;if(dv)S.draft.div=dv.value;save()}
@@ -719,6 +726,19 @@ function formLink(){if(!FORM_URL||!S.profile)return FORM_URL;const P=S.profile,F
  if(S.test)q.set(F.score,String(S.test.best));q.set(F.confBefore,String(P.conf));q.set(F.confAfter,String(S.confA||P.conf));
  if(S.rate)q.set(F.rating,String(S.rate));const rs=[S.refl,S.sugg].map(x=>(x||"").trim()).filter(Boolean).join(" | ");if(rs)q.set(F.reflection,rs);
  return FORM_URL+"?"+q.toString()}
+/* ---------- automatic sending to the Google Form (hidden) ---------- */
+function formParams(){const P=S.profile,F=FORM_FIELDS,q=new URLSearchParams();
+ q.set(F.name,P.name);q.set(F.role,FORM_ROLE[P.role]||"");q.set(F.division,(DIVS[P.div]||{}).en||"");
+ if(S.test)q.set(F.score,String(S.test.best));q.set(F.confBefore,String(P.conf));q.set(F.confAfter,String(S.confA||P.conf));
+ if(S.rate)q.set(F.rating,String(S.rate));const rs=[S.refl,S.sugg].map(x=>(x||"").trim()).filter(Boolean).join(" | ");if(rs)q.set(F.reflection,rs);
+ return q}
+async function sendResults(){if(!FORM_URL||!S.profile||S.sentAt)return;S.sendSt="sending";save();
+ try{await fetch(FORM_URL.replace(/\/viewform.*$/,"/formResponse"),{method:"POST",mode:"no-cors",body:formParams()});S.sentAt=Date.now();S.sendSt="ok"}
+ catch(e){S.sendSt="fail"}
+ save();const el=document.getElementById("sendst");if(el)el.innerHTML=sendStatus()}
+function sendStatus(){if(S.sentAt)return `<p class="fb ok">✓ ${t("sentOk")}</p>`;
+ if(S.sendSt==="fail")return `<div class="fb no">${t("sentFail")} <button class="btn ghost sm" data-do="sendagain">${t("sendAgain")}</button></div>`;
+ return ""}
 function rsText(){return [S.refl,S.sugg].map(x=>(x||"").trim()).filter(Boolean).join(" | ")||"—"}
 function updSum(){const dl=document.getElementById("sum");if(!dl)return;const dd=dl.querySelectorAll("dd");if(dd.length<8)return;dd[5].textContent=S.confA?String(S.confA):"—";dd[7].textContent=rsText();const fl=document.getElementById("formlink");if(fl)fl.href=formLink()}
 document.addEventListener("change",e=>{const el=e.target,d=el.dataset||{};
