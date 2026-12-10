@@ -1,10 +1,10 @@
 {
 const LOGO=window.RHHS_LOGO||"img/logo.webp";
 /*Google Form link */
-const FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLScjcy6_--KL1Dd3pdhuInsJnRk22SfzcA75VevF28wKzO7THg/viewform";
+const FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSec0tIC52FOV1LqLTgxw2rgSTDXvuHICuRD0fCKFZuDTByZOw/viewform";
 /* Google Form question codes (from the pre-filled link) */
-const FORM_FIELDS={name:"entry.780174685",role:"entry.730945465",division:"entry.663423725",score:"entry.367422004",confBefore:"entry.862604846",confAfter:"entry.595037738",rating:"entry.1415350407",reflection:"entry.1048478252"};
-/* Must match the Role options in the form exactly */
+const FORM_FIELDS={name:"entry.734260922",role:"entry.1995210063",division:"entry.764260097",score:"entry.1353320976",confBefore:"entry.1465496697",confAfter:"entry.294592827",rating:"entry.1771206142",reflection:"entry.1884041493"};
+  /* Must match the Role options in the form exactly */
 const FORM_ROLE={teacher:"Teacher",acad:"Academic Admin",admin:"Administrative Staff"};
 /* Certificate signature for staff: "principal", "it" or "both" */
 const CERT_SIGN="both";
