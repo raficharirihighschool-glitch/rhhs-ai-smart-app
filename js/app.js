@@ -3,11 +3,13 @@ const LOGO=window.RHHS_LOGO||"img/logo.webp";
 /*Google Form link */
 const FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSec0tIC52FOV1LqLTgxw2rgSTDXvuHICuRD0fCKFZuDTByZOw/viewform";
 /* Google Form question codes (from the pre-filled link) */
-const FORM_FIELDS={name:"entry.734260922",role:"entry.1995210063",division:"entry.764260097",score:"entry.1353320976",confBefore:"entry.1465496697",confAfter:"entry.294592827",rating:"entry.1771206142",reflection:"entry.1884041493"};
+const FORM_FIELDS={name:"entry.734260922",role:"entry.1995210063",division:"entry.764260097",score:"entry.1353320976",confBefore:"entry.1465496697",confAfter:"entry.294592827",rating:"entry.1771206142",reflection:"entry.1884041493",
+/* Email and station scores */
+email:"entry.1869769353",s1:"entry.876604260",s2:"entry.1568470551",s3:"entry.1110901811",s4:"entry.771919013",s5:"entry.383711282"};
   /* Must match the Role options in the form exactly */
 const FORM_ROLE={teacher:"Teacher",acad:"Academic Admin",admin:"Administrative Staff"};
-/* Certificate signature for staff: "principal", "it" or "both" */
-const CERT_SIGN="both";
+/* Certificate signature: Principal only */
+const CERT_SIGN="principal";
 const KEY="rhhs-ai-smart-staff-v1";
 const o=(en,fr,ar)=>({en,fr,ar});
 
@@ -33,6 +35,9 @@ note1:o("Your progress is automatically saved on this device.","Votre progressio
 note2:o("When you create your certificate in Station 7, your results are sent to the school automatically.","Lorsque vous créez votre certificat à l'étape 7, vos résultats sont envoyés automatiquement à l'école.","عند إنشاء شهادتك في المحطة ٧، تُرسَل نتائجك إلى المدرسة تلقائياً."),
   /* ---- Welcome page: form labels and choices ---- */
 name:o("Full Name","Nom complet","الاسم الكامل"),
+email:o("School Email","E-mail scolaire","البريد الإلكتروني المدرسي"),
+emailPh:o("name@rhhs.edu.lb","nom@rhhs.edu.lb","name@rhhs.edu.lb"),
+emailErr:o("Please use your school email ending in @rhhs.edu.lb.","Veuillez utiliser votre e-mail scolaire se terminant par @rhhs.edu.lb.","يرجى استخدام بريدك المدرسي المنتهي بـ @rhhs.edu.lb."),
 namePh:o("Enter your full name.","Saisissez votre nom complet.","أدخل اسمك الكامل."),
 role:o("Your Role","Votre fonction","وظيفتك"),
 division:o("Your Division","Votre section","قسمك"),
@@ -42,7 +47,7 @@ conf:o("How confident are you in writing effective AI prompts?","Dans quelle mes
 low:o("Not confident","Pas à l'aise","غير واثق"),high:o("Very confident","Très à l'aise","واثق جداً"),
   /* ---- Welcome page: Start button and missing-information message ---- */
 start:o("Start My Journey","Commencer mon parcours","ابدأ رحلتي"),
-fill:o("Please enter your full name and select your role and division.","Veuillez saisir votre nom complet et sélectionner votre fonction et votre section.","يرجى إدخال اسمك الكامل واختيار وظيفتك وقسمك."),
+fill:o("Please enter your full name and school email, and select your role and division.","Veuillez saisir votre nom complet et votre e-mail scolaire, et sélectionner votre fonction et votre section.","يرجى إدخال اسمك الكامل وبريدك المدرسي واختيار وظيفتك وقسمك."),
   /* ---- Home page (journey map): greeting, progress and stats ---- */
 hello:o("Hello","Bonjour","مرحباً"),
 heroS:o("Keep going, one station at a time.","Continuez, une étape à la fois.","تابع، محطة تلو الأخرى."),
@@ -92,7 +97,7 @@ search:o("Search prompts…","Rechercher…","ابحث عن أمر…"),
 makeMine:o("Make it mine","Personnaliser","خصّصه لي"),
 noRes:o("No prompt matches.","Aucun prompt trouvé.","لا توجد نتائج."),
   /* ---- Final test (Station 6): intro, questions, result ---- */
-testIntro:o("13 questions · instant feedback · 80% to pass","13 questions · correction immédiate · 80 % pour réussir","١٣ سؤالاً · تصحيح فوري · النجاح بنسبة ٨٠٪"),
+testIntro:o("13 questions · one attempt · 80% for the certificate","13 questions · un seul essai · 80 % pour le certificat","١٣ سؤالاً · محاولة واحدة · ٨٠٪ للحصول على الشهادة"),
 testStart:o("Start the test","Commencer le test","ابدأ الاختبار"),
 q:o("Question","Question","السؤال"),
 nextQ:o("Next","Suivant","التالي"),
@@ -100,7 +105,7 @@ finish:o("See my result","Voir mon résultat","اعرض نتيجتي"),
 passT:o("You passed!","Réussi !","لقد نجحت!"),
 failT:o("Almost there!","Presque !","اقتربت!"),
 passS:o("Your certificate is waiting in Station 7.","Votre certificat vous attend à l'étape 7.","شهادتك بانتظارك في المحطة ٧."),
-failS:o("You need 11 of 13. Review and try again.","Il faut 11 sur 13. Révisez et réessayez.","تحتاج إلى ١١ من ١٣. راجع وحاول مجدداً."),
+failS:o("You need 11 of 13 for the certificate. Go to Station 7 to submit your results.","Il faut 11 sur 13 pour le certificat. Allez à l'étape 7 pour envoyer vos résultats.","تحتاج إلى ١١ من ١٣ للحصول على الشهادة. اذهب إلى المحطة ٧ لإرسال نتائجك."),
 best:o("Best score","Meilleur score","أفضل نتيجة"),
 goCert:o("Go to my certificate","Aller à mon certificat","اذهب إلى شهادتي"),
   /* ---- Station 7: Responsible AI Pledge ---- */
@@ -115,7 +120,7 @@ rateT:o("Rate this app","Notez cette application","قيّم هذا التطبي�
 suggPh:o("One suggestion to improve it (optional)","Une suggestion pour l'améliorer (facultatif)","اقتراح لتحسينه (اختياري)"),
   /* ---- Station 7: certificate (locked messages, create, save) ---- */
 certT:o("Your certificate","Votre certificat","شهادتك"),
-lockTest:o("Pass the final test (Station 6) to unlock your certificate.","Réussissez le test final (étape 6) pour débloquer votre certificat.","انجح في الاختبار النهائي (المحطة ٦) لفتح شهادتك."),
+lockTest:o("Complete the final test (Station 6) first.","Terminez d'abord le test final (étape 6).","أكمل الاختبار النهائي (المحطة ٦) أولاً."),
 lockPledge:o("Tick all 5 pledge promises to unlock your certificate.","Cochez les 5 engagements pour débloquer votre certificat.","ضع علامة على التعهّدات الخمسة لفتح شهادتك."),
 certMake:o("Create my certificate","Créer mon certificat","أنشئ شهادتي"),
 certSave:o("Save as image","Enregistrer l'image","احفظها كصورة"),
@@ -131,6 +136,17 @@ lockRate:o("Rate the app above to unlock your certificate.","Notez l'application
 sentOk:o("Your results have been sent to the school. Thank you!","Vos résultats ont été envoyés à l'école. Merci !","تم إرسال نتائجك إلى المدرسة. شكراً لك!"),
 sentFail:o("Your results could not be sent. Check your internet connection.","Vos résultats n'ont pas pu être envoyés. Vérifiez votre connexion internet.","تعذّر إرسال نتائجك. تحقّق من اتصالك بالإنترنت."),
 sendAgain:o("Try again","Réessayer","حاول مجدداً"),
+  /* ---- One attempt only, results without certificate, email check ---- */
+oneTry:o("One try only: your first answer counts.","Un seul essai : votre première réponse compte.","محاولة واحدة فقط: إجابتك الأولى هي المعتمدة."),
+answersShown:o("Here are the correct answers.","Voici les bonnes réponses.","إليك الإجابات الصحيحة."),
+completeAll:o("Choose an answer for each line, then check.","Choisissez une réponse pour chaque ligne, puis vérifiez.","اختر إجابة لكل سطر ثم تحقّق."),
+mkEmpty:o("Write your prompt first.","Écrivez d'abord votre prompt.","اكتب أمرك أولاً."),
+toS7:o("Go to Station 7","Aller à l'étape 7","اذهب إلى المحطة ٧"),
+resT:o("Your results","Vos résultats","نتائجك"),
+notPassedMsg:o("Your score is below 80%, so there is no certificate this time. Please submit your results so the school can plan the right support for you.","Votre score est inférieur à 80 % : pas de certificat cette fois. Envoyez vos résultats pour que l'école puisse prévoir l'accompagnement adapté.","نتيجتك أقل من ٨٠٪، لذا لا شهادة هذه المرة. أرسل نتائجك لتتمكّن المدرسة من تخطيط الدعم المناسب لك."),
+submitRes:o("Submit my results","Envoyer mes résultats","أرسل نتائجي"),
+lockEmail:o("Add your school email to continue.","Ajoutez votre e-mail scolaire pour continuer.","أضف بريدك المدرسي للمتابعة."),
+saveEmail:o("Save","Enregistrer","حفظ"),
   /* ---- Results summary labels (Station 7 box; first line partly unused) ---- */
 lName:o("Name","Nom","الاسم"),lRole:o("Role","Fonction","الوظيفة"),lDiv:o("Division","Section","القسم"),lScore:o("Test score","Score au test","نتيجة الاختبار"),lConf:o("Confidence","Confiance","الثقة"),lRate:o("App rating","Note de l'application","تقييم التطبيق"),lRefl:o("Reflection","Réflexion","التأمّل"),lSugg:o("Suggestion","Suggestion","الاقتراح"),
 lCB:o("Confidence before (1–5)","Confiance avant (1–5)","الثقة قبل (١–٥)"),lCA:o("Confidence after (1–5)","Confiance après (1–5)","الثقة بعد (١–٥)"),lRS:o("Reflection and suggestion","Réflexion et suggestion","التأمّل والاقتراح"),
@@ -185,7 +201,7 @@ const ST=[
 {k:"s3",ic:"blocks",t:o("The C.R.A.F.T. formula","La formule C.R.A.F.T.","معادلة C.R.A.F.T."),s:o("Five parts make a great prompt.","Cinq éléments font un excellent prompt.","خمسة عناصر تصنع أمراً ممتازاً."),b:o("Prompt Apprentice","Apprenti du prompt","متدرّب الأوامر"),acts:["mt","lb","ws"]},
 {k:"s4",ic:"flask",t:o("Prompt Lab","Labo de prompts","مختبر الأوامر"),s:o("Build, fix and save your prompts.","Créez, corrigez et enregistrez vos prompts.","ابنِ أوامرك وحسّنها واحفظها."),b:o("Prompt Engineer","Ingénieur du prompt","مهندس الأوامر"),acts:["bd","mk"]},
 {k:"s5",ic:"book",t:o("Prompt library","Bibliothèque de prompts","مكتبة الأوامر"),s:o("Ready-to-use prompts for your work.","Des prompts prêts à l'emploi.","أوامر جاهزة لعملك اليومي."),b:o("Prompt Collector","Collectionneur de prompts","جامع الأوامر"),acts:["lib"]},
-{k:"s6",ic:"test",t:o("Final test","Test final","الاختبار النهائي"),s:o("13 questions. 80% to pass.","13 questions. 80 % pour réussir.","١٣ سؤالاً. النجاح بنسبة ٨٠٪."),b:o("AI Smart Staff","AI Smart Staff","AI Smart Staff"),acts:["test"]},
+{k:"s6",ic:"test",t:o("Final test","Test final","الاختبار النهائي"),s:o("13 questions. One attempt.","13 questions. Un seul essai.","١٣ سؤالاً. محاولة واحدة."),b:o("AI Smart Staff","AI Smart Staff","AI Smart Staff"),acts:["test"]},
 {k:"s7",ic:"medal",t:o("Pledge & certificate","Engagement et certificat","التعهّد والشهادة"),s:o("Commit, reflect, celebrate.","Engagez-vous, réfléchissez, célébrez.","التزم، تأمّل، احتفل."),b:o("Responsible User","Utilisateur responsable","المستخدم المسؤول"),acts:["cert"]}
 ];
 const ACT={
@@ -200,7 +216,7 @@ ws:o("Weak or strong?","Faible ou efficace ?","ضعيف أم قوي؟"),
 bd:o("Prompt builder","Générateur de prompt","منشئ الأوامر"),
 mk:o("Prompt makeover","Relooking de prompt","تحسين الأوامر"),
 lib:o("Copy, star or personalise a prompt","Copiez, aimez ou personnalisez un prompt","انسخ أمراً أو ميّزه بنجمة أو خصّصه"),
-test:o("Pass the test","Réussir le test","اجتز الاختبار"),
+test:o("Complete the test","Terminer le test","أكمل الاختبار"),
 cert:o("Get your certificate","Obtenir le certificat","احصل على شهادتك")
 };
 const HINT={
@@ -211,7 +227,7 @@ pv:o("Tap the personal data you must remove before using AI.","Touchez les donn�
 hl:o("An AI tool wrote these quiz facts. Tap the 2 false ones.","Une IA a écrit ces faits pour un quiz. Touchez les 2 faux.","كتبت أداة ذكاء اصطناعي هذه المعلومات لاختبار. اضغط على المعلومتين الخاطئتين."),
 mt:o("Match each description to its letter.","Associez chaque description à sa lettre.","طابِق كل وصف مع حرفه."),
 lb:o("Which C.R.A.F.T. part is each sentence?","Quel élément C.R.A.F.T. pour chaque phrase ?","إلى أي عنصر من C.R.A.F.T. تنتمي كل جملة؟"),
-ws:o("Pick the stronger prompt each round.","Choisissez le prompt le plus efficace.","اختر الأمر الأقوى في كل جولة."),
+ws:o("Pick the stronger prompt each round. Careful: longer is not always stronger!","Choisissez le prompt le plus efficace. Attention : plus long ne veut pas dire meilleur !","اختر الأمر الأقوى في كل جولة. انتبه: الأطول ليس دائماً الأقوى!"),
 bd:o("Fill the 5 boxes (or tap ideas), copy your prompt, then save it.","Remplissez les 5 cases (ou touchez une idée), copiez, puis enregistrez.","املأ الخانات الخمس (أو اضغط على فكرة)، انسخ أمرك ثم احفظه."),
 mk:o("Turn each weak prompt into a strong one.","Transformez chaque prompt faible en prompt efficace.","حوّل كل أمر ضعيف إلى أمر قوي.")
 };
@@ -279,10 +295,21 @@ const LB=[
 const MT=[{s:"T"},{s:"A"},{s:"C"},{s:"F"},{s:"R"}].map(x=>({s:CR.find(c=>c.k===x.s).d,a:x.s}));
 const WS_Q=o("Which prompt is stronger?","Quel prompt est le plus efficace ?","أي أمر أقوى؟");
 const WS=[
-{opts:[o("Write a quiz.","Écris un quiz.","اكتب اختباراً."),o("Create a 10-question multiple-choice quiz on the water cycle for EB5, with an answer key.","Crée un QCM de 10 questions sur le cycle de l'eau pour EB5, avec le corrigé.","أنشئ اختبار اختيار من متعدد من ١٠ أسئلة عن دورة الماء لصف EB5 مع مفتاح الإجابات.")],a:1,why:o("It gives topic, level, number and format.","Il précise le sujet, le niveau, le nombre et le format.","يحدّد الموضوع والمستوى والعدد والشكل.")},
-{opts:[o("Act as a school secretary. Write a short, warm email reminding parents the trip is on Friday at 8:00 and students need a packed lunch. Max 100 words.","Agis comme secrétaire d'école. Rédige un court e-mail chaleureux rappelant aux parents que la sortie est vendredi à 8 h et qu'il faut un repas. 100 mots max.","تصرّف كسكرتير مدرسة. اكتب بريداً قصيراً ودوداً يذكّر الأهل بأن الرحلة يوم الجمعة الساعة ٨:٠٠ وأن على الطلاب إحضار غداء. ١٠٠ كلمة كحد أقصى."),o("Email about the trip.","E-mail sur la sortie.","بريد عن الرحلة.")],a:0,why:o("Role, details, tone and length are all there.","Rôle, détails, ton et longueur : tout y est.","الدور والتفاصيل والأسلوب والطول كلها موجودة.")},
-{opts:[o("Summarize this.","Résume ça.","لخّص هذا."),o("Summarize this meeting report in 5 bullet points for busy teachers, highlighting decisions and deadlines.","Résume ce compte rendu en 5 puces pour des enseignants pressés, en soulignant décisions et échéances.","لخّص تقرير الاجتماع في ٥ نقاط لمعلّمين مشغولين مع إبراز القرارات والمواعيد النهائية.")],a:1,why:o("Clear audience, format and focus.","Public, format et objectif clairs.","جمهور وشكل وتركيز واضحة.")},
-{opts:[o("You are a PYP coordinator. Suggest 5 inquiry questions for a Grade 3 unit on Sharing the planet, in simple language.","Tu es coordinateur PYP. Propose 5 questions d'enquête pour une unité de Grade 3 « Partager la planète », en langage simple.","أنت منسّق PYP. اقترح ٥ أسئلة استقصائية لوحدة الصف الثالث «نتشارك الكوكب» بلغة بسيطة."),o("Give questions about the planet.","Donne des questions sur la planète.","أعطني أسئلة عن الكوكب.")],a:0,why:o("Role, level, number and tone.","Rôle, niveau, nombre et ton.","الدور والمستوى والعدد والأسلوب.")},
+/* 1. Long but empty vs short and clear (answer: 2nd) */
+{opts:[o("Hi! I hope you are well. I am a teacher and I have so much work, so please, if you can, help me with something for my science class, anything you think is good. Thank you so much!","Bonjour ! J'espère que tu vas bien. Je suis enseignant et j'ai beaucoup de travail, alors s'il te plaît, aide-moi avec quelque chose pour mon cours de sciences, ce que tu trouves bien. Merci beaucoup !","مرحباً! أتمنى أن تكون بخير. أنا معلّم ولديّ عمل كثير، فأرجوك ساعدني بشيء لحصة العلوم، أي شيء تراه مناسباً. شكراً جزيلاً!"),o("Write 5 true/false questions on plant parts for EB3, with answers.","Écris 5 questions vrai/faux sur les parties de la plante pour EB3, avec les réponses.","اكتب ٥ أسئلة صح/خطأ عن أجزاء النبتة لصف EB3 مع الإجابات.")],a:1,why:o("Longer is not stronger: the first is polite but says nothing clear.","Plus long ne veut pas dire plus efficace : le premier est poli mais ne dit rien de précis.","الأطول ليس الأقوى: الأول مهذّب لكنه لا يحدّد شيئاً.")},
+/* 2. Same goal, one shares private data (answer: 1st) */
+{opts:[o("Write a kind report-card comment for a Grade 7 student who is struggling in Math. Add 2 next steps. Max 50 words.","Rédige une appréciation bienveillante pour un élève de Grade 7 en difficulté en maths. Ajoute 2 pistes. 50 mots max.","اكتب ملاحظة لطيفة في الشهادة لطالب في الصف السابع يواجه صعوبة في الرياضيات. أضف خطوتين للتحسّن. ٥٠ كلمة كحد أقصى."),o("Write a kind report-card comment for Lara Haddad, 7B, who got 42% in Math because her father lost his job.","Rédige une appréciation bienveillante pour Lara Haddad, 7B, qui a eu 42 % en maths car son père a perdu son emploi.","اكتب ملاحظة لطيفة في الشهادة للطالبة لارا حداد، 7B، التي نالت ٤٢٪ في الرياضيات لأن والدها فقد عمله.")],a:0,why:o("Same task, but no name, marks or family details. Privacy first.","Même tâche, sans nom, notes ni détails familiaux. La confidentialité d'abord.","المهمة نفسها لكن من دون اسم أو علامات أو تفاصيل عائلية. الخصوصية أولاً.")},
+/* 3. Contradictions vs clear (answer: 2nd) */
+{opts:[o("Write a very detailed lesson plan covering everything about fractions for all grades, in one short sentence, formal but very funny.","Écris un plan de leçon très détaillé sur tout ce qui concerne les fractions pour tous les niveaux, en une phrase courte, formel mais très drôle.","اكتب خطة درس مفصّلة جداً تغطي كل شيء عن الكسور لكل الصفوف، في جملة قصيرة واحدة، رسمية ومضحكة جداً."),o("Write a 40-minute EB4 lesson plan on equivalent fractions: aim, warm-up, activity, exit ticket.","Écris un plan de leçon de 40 min pour EB4 sur les fractions équivalentes : objectif, mise en route, activité, ticket de sortie.","اكتب خطة درس ٤٠ دقيقة لصف EB4 عن الكسور المتكافئة: الهدف، التمهيد، النشاط، بطاقة الخروج.")],a:1,why:o("The first contradicts itself: “very detailed” in “one sentence”, “all grades” at once.","Le premier se contredit : « très détaillé » en « une phrase », « tous les niveaux » à la fois.","الأول يناقض نفسه: «مفصّلة جداً» في «جملة واحدة» و«لكل الصفوف» معاً.")},
+/* 4. Asks AI for official facts vs uses AI well (answer: 1st) */
+{opts:[o("Give me 5 tips to prepare Grade 9 students for the official exams. I will check the dates on the Ministry website.","Donne-moi 5 conseils pour préparer les élèves de Grade 9 aux examens officiels. Je vérifierai les dates sur le site du Ministère.","أعطني ٥ نصائح لتحضير طلاب الصف التاسع للامتحانات الرسمية. سأتحقق من المواعيد على موقع الوزارة."),o("Tell me the exact dates of next year's Lebanese official exams and the new Ministry grading rules.","Donne-moi les dates exactes des examens officiels libanais de l'an prochain et les nouvelles règles de notation du Ministère.","أعطني المواعيد الدقيقة للامتحانات الرسمية اللبنانية للعام المقبل وقواعد التصحيح الجديدة للوزارة.")],a:0,why:o("AI can invent dates and rules. Use it for ideas; take official facts from the source.","L'IA peut inventer dates et règles. Utilisez-la pour des idées, et prenez les faits officiels à la source.","قد يخترع الذكاء الاصطناعي مواعيد وقواعد. استخدمه للأفكار وخذ المعلومات الرسمية من مصدرها.")},
+/* 5. One clear task vs a pile of tasks (answer: 1st) */
+{opts:[o("Translate this circular into Arabic for parents. Keep it formal and simple.","Traduis cette circulaire en arabe pour les parents. Garde un ton formel et simple.","ترجم هذا التعميم إلى العربية للأهل. اجعله رسمياً وبسيطاً."),o("Translate this, and also fix it, make it nicer, shorter or longer if needed, add emojis, turn it into a poster, write a reply, and anything else you think of.","Traduis ça, corrige-le aussi, rends-le plus joli, plus court ou plus long si besoin, ajoute des emojis, fais-en une affiche, écris une réponse, et tout ce que tu veux.","ترجم هذا، وصحّحه أيضاً، واجعله أجمل، أقصر أو أطول إذا لزم، وأضف رموزاً تعبيرية، وحوّله إلى ملصق، واكتب رداً، وأي شيء آخر تراه.")],a:0,why:o("One clear task beats a list of mixed tasks.","Une tâche claire vaut mieux qu'une liste de tâches mélangées.","مهمة واحدة واضحة أفضل من قائمة مهام متداخلة.")},
+/* 6. Wrong role vs right role (answer: 2nd) */
+{opts:[o("You are a famous Hollywood director. Write the fire-evacuation steps for Grade 1 students.","Tu es un célèbre réalisateur d'Hollywood. Écris les étapes d'évacuation incendie pour les élèves de Grade 1.","أنت مخرج مشهور في هوليوود. اكتب خطوات الإخلاء عند الحريق لطلاب الصف الأول."),o("You are a school safety officer. Write fire-evacuation steps for Grade 1 in 5 short, simple sentences.","Tu es responsable de la sécurité de l'école. Écris les étapes d'évacuation incendie pour Grade 1 en 5 phrases courtes et simples.","أنت مسؤول السلامة في المدرسة. اكتب خطوات الإخلاء عند الحريق للصف الأول في ٥ جمل قصيرة وبسيطة.")],a:1,why:o("The role must fit the task. Safety needs a safety expert, not drama.","Le rôle doit correspondre à la tâche. La sécurité demande un expert, pas du spectacle.","يجب أن يناسب الدور المهمة. السلامة تحتاج خبيراً لا عرضاً درامياً.")},
+/* 7. Clear criteria vs vague request (answer: 1st) */
+{opts:[o("Grade this Grade 8 essay out of 20: ideas /8, organization /6, language /6. Give 2 strengths and 2 tips.","Note cette rédaction de Grade 8 sur 20 : idées /8, organisation /6, langue /6. Donne 2 points forts et 2 conseils.","صحّح هذا الإنشاء للصف الثامن على ٢٠: الأفكار /٨، التنظيم /٦، اللغة /٦. اذكر نقطتي قوة ونصيحتين."),o("Read this essay, tell me what you think, maybe give it a mark and some comments if you can.","Lis cette rédaction, dis-moi ce que tu en penses, mets peut-être une note et quelques commentaires si tu peux.","اقرأ هذا الإنشاء وقل لي رأيك، وربما ضع علامة وبعض الملاحظات إن استطعت.")],a:0,why:o("Clear criteria give a fair, useful grade.","Des critères clairs donnent une note juste et utile.","المعايير الواضحة تعطي علامة عادلة ومفيدة.")},
+/* 8. (answer: 2nd) */
 {opts:[o("Make it better.","Améliore-le.","حسّنه."),o("Rewrite this paragraph in a formal tone, under 80 words, and correct the grammar.","Réécris ce paragraphe dans un ton formel, en moins de 80 mots, et corrige la grammaire.","أعد كتابة هذه الفقرة بأسلوب رسمي في أقل من ٨٠ كلمة وصحّح القواعد.")],a:1,why:o("It says exactly what “better” means.","Il dit précisément ce que « mieux » veut dire.","يوضح بالضبط معنى «أفضل».")}
 ];
 
@@ -425,6 +452,8 @@ const L=x=>x==null?"":typeof x==="string"?x:(x[S.lang]??x.en);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=n=>S.lang==="ar"?Number(n).toLocaleString("ar-EG"):String(n);
 const roleName=k=>L((ROLES.find(r=>r.k===k)||{}).n);
+const emailOk=v=>/^[^\s@]+@rhhs\.edu\.lb$/i.test((v||"").trim());
+const ONE=["mf","hh","sr","pv","hl","mt","lb","ws","mk"];
 const app=document.getElementById("app");
 let libQ="",libEdit=-1,resetAsk=false,certURL="",prevSign=CERT_SIGN;
 
@@ -434,12 +463,23 @@ function tokSolved(id,data){const st=S.ans[id];if(!st||!st.sel)return false;retu
 function matchSolved(id,items){const st=S.ans[id];return !!st&&items.every((it,i)=>st.v&&st.v[i]===it.a)}
 const ACTDONE={
 mf:()=>choiceDone("mf",MF.length),hh:()=>choiceDone("hh",HH.length),sr:()=>choiceDone("sr",SR.length),
-pv:()=>tokSolved("pv",PRIV),hl:()=>tokSolved("hl",HAL),
-mt:()=>matchSolved("mt",MT),lb:()=>matchSolved("lb",LB),ws:()=>choiceDone("ws",WS.length),
-bd:()=>S.saved.length>0,mk:()=>MK.every((m,i)=>S.mk[i]&&S.mk[i].sc>=3),
-lib:()=>!!S.libUsed,test:()=>!!(S.test&&S.test.pass),cert:()=>!!S.certAt
+pv:()=>!!(S.ans.pv&&S.ans.pv.chk),hl:()=>!!(S.ans.hl&&S.ans.hl.chk),
+mt:()=>!!(S.ans.mt&&S.ans.mt.chk),lb:()=>!!(S.ans.lb&&S.ans.lb.chk),ws:()=>choiceDone("ws",WS.length),
+bd:()=>S.saved.length>0,mk:()=>MK.every((m,i)=>!!S.mk[i]),
+lib:()=>!!S.libUsed,test:()=>!!S.test,cert:()=>!!(S.certAt||S.subAt)
 };
 const stDone=s=>s.acts.every(a=>ACTDONE[a]());
+/* ---------- station scores (first attempt only) ---------- */
+function choiceScore(id,items){const st=S.ans[id]||{};return items.filter((it,i)=>st[i]===it.a).length}
+function tokScore(id,data){const st=S.ans[id];if(!st||!st.chk)return 0;let c=0,w=0;data.en.forEach((x,i)=>{if(Array.isArray(x)&&st.sel.includes(i)){x[1]?c++:w++}});return Math.max(0,c-w)}
+function matchScore(id,items){const st=S.ans[id];if(!st||!st.chk)return 0;return items.filter((it,i)=>st.v[i]===it.a).length}
+const pct=(a,b)=>Math.round(a/b*100);
+function stationScores(){return{
+ s1:pct(choiceScore("mf",MF)+choiceScore("hh",HH),12),
+ s2:pct(choiceScore("sr",SR)+tokScore("pv",PRIV)+tokScore("hl",HAL),15),
+ s3:pct(matchScore("mt",MT)+matchScore("lb",LB)+choiceScore("ws",WS),MT.length+LB.length+WS.length),
+ s4:pct((S.bdScore||0)+MK.reduce((a,m,i)=>a+((S.mk[i]&&S.mk[i].sc)||0),0),20),
+ s5:S.libN||0}}
 function checkBadges(){for(const s of ST){if(stDone(s)&&!S.badges[s.k]){S.badges[s.k]=Date.now();save();toast(`${t("stationDone")} ${L(s.b)}`)}}}
 
 /* ---------- toast & confetti ---------- */
@@ -465,24 +505,24 @@ function choiceBlock(id,items,labels,col){
   return `<div class="q ${d?(p===it.a?"ok":"no"):""}">${it.s?`<p class="qs">${L(it.s)}</p>`:`<p class="qs">${L(WS_Q)}</p>`}
   <div class="opts ${col?"col":""}">${opts.map((op,j)=>`<button class="opt ${d&&j===it.a?"right":""} ${d&&j===p&&p!==it.a?"wrong":""}" data-do="ch" data-id="${id}" data-i="${i}" data-o="${j}" ${d?"disabled":""}>${L(op)}</button>`).join("")}</div>
   ${d?`<p class="why"><b>${p===it.a?t("correct"):t("notQuite")}</b> ${L(it.why)}</p>`:""}</div>`}).join("");
- return `<div class="qgrid">${h}</div><div class="row"><span class="tally grow">${num(n)}/${num(items.length)} · ${num(r)} ${t("right")}</span>${n?`<button class="btn ghost sm" data-do="reset" data-id="${id}">${t("retry")}</button>`:""}</div>`;
+ return `<div class="qgrid">${h}</div><div class="row"><span class="tally grow">${num(n)}/${num(items.length)} · ${num(r)} ${t("right")}</span></div>`;
 }
 function tokBlock(id,data,okMsg,sent){
  const segs=L(data);const st=S.ans[id]||{sel:[],chk:0};
  const h=segs.map((s,i)=>{if(!Array.isArray(s))return esc(s);const on=st.sel.includes(i);let c="tok"+(on?" on":"");if(st.chk){if(s[1]&&on)c+=" right";else if(!s[1]&&on)c+=" wrong";else if(s[1])c+=" miss"}
-  return `<button class="${c}" data-do="tok" data-id="${id}" data-i="${i}" aria-pressed="${on}">${esc(s[0])}</button>`}).join("");
+  return `<button class="${c}" data-do="tok" data-id="${id}" data-i="${i}" aria-pressed="${on}" ${st.chk?"disabled":""}>${esc(s[0])}</button>`}).join("");
  const ok=tokSolved(id,data);
- return `<div class="para ${sent?"sent":""}">${h}</div><div class="row"><span class="tally grow">${num(st.sel.length)} ${t("selected")}</span><button class="btn sm" data-do="tokchk" data-id="${id}">${t("check")}</button></div>
- ${st.chk?(ok?`<div class="fb ok">${L(okMsg)}</div>`:`<div class="fb no">${t("tokTry")}</div>`):""}`;
+ return `<div class="para ${sent?"sent":""}">${h}</div><div class="row"><span class="tally grow">${num(st.sel.length)} ${t("selected")}</span>${st.chk?"":`<button class="btn sm" data-do="tokchk" data-id="${id}" ${st.sel.length?"":"disabled"}>${t("check")}</button>`}</div>
+ ${st.chk?(ok?`<div class="fb ok"><b>${t("correct")}</b> ${L(okMsg)}</div>`:`<div class="fb no"><b>${t("notQuite")}</b> ${t("answersShown")} ${L(okMsg)}</div>`):""}`;
 }
 function matchBlock(id,items){
- const st=S.ans[id]||{v:{},chk:0};
- const rows=items.map((it,i)=>`<div class="mrow ${st.chk?(st.v[i]===it.a?"ok":"no"):""}"><span>${L(it.s)}</span>
- <select data-do="msel" data-id="${id}" data-i="${i}" aria-label="C.R.A.F.T."><option value="">${t("choose")}</option>${CR.map(c=>`<option value="${c.k}" ${st.v[i]===c.k?"selected":""}>${c.k} · ${L(c.n)}</option>`).join("")}</select></div>`).join("");
+ const st=S.ans[id]||{v:{},chk:0};const allSel=items.every((it,i)=>st.v[i]);
+ const rows=items.map((it,i)=>{const good=CR.find(c=>c.k===it.a);return `<div class="mrow ${st.chk?(st.v[i]===it.a?"ok":"no"):""}"><span>${L(it.s)}${st.chk&&st.v[i]!==it.a?`<br><small class="sub">✓ ${good.k} · ${L(good.n)}</small>`:""}</span>
+ <select data-do="msel" data-id="${id}" data-i="${i}" aria-label="C.R.A.F.T." ${st.chk?"disabled":""}><option value="">${t("choose")}</option>${CR.map(c=>`<option value="${c.k}" ${st.v[i]===c.k?"selected":""}>${c.k} · ${L(c.n)}</option>`).join("")}</select></div>`}).join("");
  const ok=matchSolved(id,items);
- return rows+`<div class="row"><span class="grow"></span><button class="btn sm" data-do="mchk" data-id="${id}">${t("check")}</button></div>${st.chk?(ok?`<div class="fb ok">${t("matchOk")}</div>`:`<div class="fb no">${t("matchNo")}</div>`):""}`;
+ return rows+`<div class="row">${st.chk?`<span class="tally grow">${num(matchScore(id,items))}/${num(items.length)} ${t("right")}</span>`:`<span class="tally grow">${allSel?"":t("completeAll")}</span><button class="btn sm" data-do="mchk" data-id="${id}" ${allSel?"":"disabled"}>${t("check")}</button>`}</div>${st.chk?(ok?`<div class="fb ok">${t("matchOk")}</div>`:`<div class="fb no">${t("answersShown")}</div>`):""}`;
 }
-function card(n,k,body){return `<section class="card ${ACTDONE[k]()?"done":""}"><div class="hd"><span class="num">${ACTDONE[k]()?ic("check"):num(n)}</span><h3>${L(ACT[k])}</h3></div>${HINT[k]?`<p class="hint">${L(HINT[k])}</p>`:""}${body}</section>`}
+function card(n,k,body){return `<section class="card ${ACTDONE[k]()?"done":""}"><div class="hd"><span class="num">${ACTDONE[k]()?ic("check"):num(n)}</span><h3>${L(ACT[k])}</h3></div>${HINT[k]?`<p class="hint">${L(HINT[k])}${ONE.includes(k)?` <b>${t("oneTry")}</b>`:""}</p>`:""}${body}</section>`}
 function stHead(s){const i=ST.indexOf(s);return `<a class="back" href="#home">${ic(S.lang==="ar"?"fwd":"back")} ${t("home")}</a>
  <div class="shead"><div class="ic">${ic(s.ic)}</div><div><div class="kick">${t("station")} ${num(i+1)} / ${num(7)}</div><h1>${L(s.t)}</h1><p class="sub">${L(s.s)}</p></div></div>
  <div class="coach">${AV}<div><small>${t("coachL")}</small><p>${L(COACH[i])}</p></div></div>
@@ -501,6 +541,7 @@ function vOnboard(){const p=S.draft||{};const typed=typedLang===S.lang;const ful
  <form id="onb" novalidate>
  <section id="sec1">${sec(1,"sec1")}
  <label class="f" for="nm">${t("name")}</label><input type="text" id="nm" autocomplete="name" placeholder="${esc(t("namePh"))}" value="${esc(p.name||"")}">
+ <label class="f" for="em">${t("email")}</label><input type="text" id="em" inputmode="email" autocomplete="email" dir="ltr" placeholder="${esc(t("emailPh"))}" value="${esc(p.email||"")}">
  <label class="f">${t("role")}</label><p class="ohint">${t("roleH")}</p><div class="choices">${ROLES.map(r=>`<button type="button" class="choice ${p.role===r.k?"on":""}" data-do="prole" data-v="${r.k}" aria-pressed="${p.role===r.k}"><span class="dot"></span>${L(r.n)}</button>`).join("")}</div>
  <label class="f" for="dv">${t("division")}</label><p class="ohint">${t("divH")}</p><select id="dv"><option value="">${t("choose")}</option>${DIVS.map((d,i)=>`<option value="${i}" ${String(p.div)===String(i)?"selected":""}>${L(d)}</option>`).join("")}</select></section>
  <section>${sec(2,"sec2")}
@@ -544,10 +585,10 @@ function vS4(){const s=ST[3];const role=S.profile.role;
  const p=builderPrompt(),f=craftCheck(p),sc=f.filter(Boolean).length;
  const bd=`<div class="craft">${fields}</div><div class="pv" id="pvbox">${pvInner(p,f,sc)}</div>`;
  const mk=MK.map((m,i)=>{const st=S.mk[i]||{};return `<div class="mk"><div class="weak"><s>${L(m.w)}</s></div>
-  <textarea id="mk${i}" placeholder="${esc(t("mkPh"))}">${esc(st.txt||"")}</textarea>
-  <div class="row"><span class="tally grow">${t("mkTip")}</span><button class="btn sm" data-do="mkchk" data-i="${i}">${t("check")}</button></div>
+  <textarea id="mk${i}" placeholder="${esc(t("mkPh"))}" ${st.f?"readonly":""}>${esc(st.txt||"")}</textarea>
+  ${st.f?"":`<div class="row"><span class="tally grow">${t("mkTip")}</span><button class="btn sm" data-do="mkchk" data-i="${i}">${t("check")}</button></div>`}
   ${st.f?`<div class="flags">${CR.map((c,j)=>`<span class="flag ${st.f[j]?"ok":""}">${st.f[j]?"✓":"✗"} ${L(c.n)}</span>`).join("")}</div><div class="meter"><i style="width:${st.sc*20}%"></i></div><p class="tally">${t("score")}: ${num(st.sc)}/5</p>`:""}
-  <details><summary>${t("model")}</summary><div class="model">${L(m.m)}</div></details></div>`}).join("");
+  <details ${st.f?"open":""}><summary>${t("model")}</summary><div class="model">${L(m.m)}</div></details></div>`}).join("");
  return stHead(s)+card(1,"bd",bd)+card(2,"mk",mk)+stFoot(s)}
 function pvInner(p,f,sc){return `<div class="lab">${t("preview")}</div><p id="pvt">${p?esc(p):`<span class="sub">${t("previewEmpty")}</span>`}</p>
  <div class="flags">${CR.map((c,j)=>`<span class="flag ${f[j]?"ok":""}">${f[j]?"✓":"·"} ${c.k}</span>`).join("")}</div>
@@ -570,10 +611,11 @@ function testQs(){return QZ.map((q,i)=>({q,i})).filter(({q})=>q.r==="all"||q.r==
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function vS6(){const s=ST[5];const R=S.run;
  let body;
- if(!R){body=`<div class="res"><div class="kick">${t("testIntro")}</div>${S.test?`<p class="sub" style="margin-top:8px">${t("best")}: ${num(S.test.best)}/${num(13)}</p>`:""}<div style="margin-top:18px"><button class="btn gold" data-do="tstart">${t("testStart")}</button></div></div>`}
- else if(R.i>=R.qs.length){const sc=R.picks.filter((p,k)=>p===0).length;const pass=sc/R.qs.length>=.8;
-  body=`<div class="res"><div class="big">${num(sc)}/${num(R.qs.length)}</div><h2 style="margin-top:10px">${pass?t("passT"):t("failT")}</h2><p class="sub" style="margin-top:6px">${pass?t("passS"):t("failS")}</p>
-  <div class="row" style="justify-content:center">${pass?`<a class="btn gold" href="#s7">${t("goCert")}</a>`:""}<button class="btn ghost" data-do="tstart">${t("retry")}</button></div></div>`}
+ const done=S.test&&(!R||R.i>=R.qs.length);
+ if(!R&&!S.test){body=`<div class="res"><div class="kick">${t("testIntro")}</div><p class="sub" style="margin-top:8px">${t("oneTry")}</p><div style="margin-top:18px"><button class="btn gold" data-do="tstart">${t("testStart")}</button></div></div>`}
+ else if(done){const sc=S.test.best,pass=S.test.pass;
+  body=`<div class="res"><div class="big">${num(sc)}/${num(13)}</div><h2 style="margin-top:10px">${pass?t("passT"):t("failT")}</h2><p class="sub" style="margin-top:6px">${pass?t("passS"):t("failS")}</p>
+  <div class="row" style="justify-content:center">${pass?`<a class="btn gold" href="#s7">${t("goCert")}</a>`:`<a class="btn gold" href="#s7">${t("toS7")}</a>`}</div></div>`}
  else{const q=QZ[R.qs[R.i]],ord=R.ord[R.i],p=R.cur;
   body=`<div class="qbox"><div class="qhead"><span>${t("q")} ${num(R.i+1)}/${num(R.qs.length)}</span><span>${num(R.picks.filter(x=>x===0).length)} ✓</span></div>
   <div class="meter"><i style="width:${(R.i/R.qs.length)*100}%"></i></div>
@@ -584,11 +626,14 @@ function vS6(){const s=ST[5];const R=S.run;
 function vS7(){const s=ST[6];const P=S.profile;const allP=PLEDGE.every((_,i)=>S.pledge[i]);
  const pl=PLEDGE.map((x,i)=>`<label class="pl ${S.pledge[i]?"on":""}"><input type="checkbox" data-do="pl" data-i="${i}" ${S.pledge[i]?"checked":""}><span>${L(x)}</span></label>`).join("");
  const stars=r=>`<div class="stars" role="group" aria-label="${esc(t("rateT"))}">${[1,2,3,4,5].map(n=>`<button class="star ${r>=n?"on":""}" data-do="rate" data-v="${n}" aria-label="${n}">★</button>`).join("")}</div>`;
+ const passed=!!(S.test&&S.test.pass),fin=!!(S.certAt||S.subAt);
  let cert;
- if(!(S.test&&S.test.pass))cert=`<div class="lock">${ic("lock")}<span>${t("lockTest")} <a href="#s6">${L(ST[5].t)}</a></span></div>`;
+ if(!S.test)cert=`<div class="lock">${ic("lock")}<span>${t("lockTest")} <a href="#s6">${L(ST[5].t)}</a></span></div>`;
  else if(!allP)cert=`<div class="lock">${ic("lock")}<span>${t("lockPledge")}</span></div>`;
  else if(!S.rate)cert=`<div class="lock">${ic("lock")}<span>${t("lockRate")}</span></div>`;
- else cert=`${S.certAt?"":`<button class="btn gold" data-do="cmake">${t("certMake")}</button>`}<div id="certout"></div><div id="sendst">${sendStatus()}</div>`;
+ else if(!emailOk(P.email))cert=`<div class="lock">${ic("lock")}<span>${t("lockEmail")}</span></div><div class="row"><input type="text" id="em7" inputmode="email" dir="ltr" placeholder="${esc(t("emailPh"))}" value="${esc(P.email||"")}" style="flex:1"><button class="btn sm" data-do="em7">${t("saveEmail")}</button></div><div id="em7err"></div>`;
+ else if(passed)cert=`${S.certAt?"":`<button class="btn gold" data-do="cmake">${t("certMake")}</button>`}<div id="certout"></div><div id="sendst">${sendStatus()}</div>`;
+ else cert=`<p class="hint">${t("notPassedMsg")}</p>${S.subAt?"":`<button class="btn gold" data-do="submitres">${t("submitRes")}</button>`}<div id="sendst">${sendStatus()}</div>`;
  return stHead(s)+
  `<section class="card ${allP?"done":""}"><div class="hd"><span class="num">${allP?ic("check"):num(1)}</span><h3>${t("pledgeT")}</h3></div><p class="hint">${t("pledgeH")}</p>${pl}</section>`+
  `<section class="card"><div class="hd"><span class="num">${num(2)}</span><h3>${t("reflT")}</h3></div>
@@ -597,12 +642,12 @@ function vS7(){const s=ST[6];const P=S.profile;const allP=PLEDGE.every((_,i)=>S.
  <input type="range" id="ca" data-do="ca" min="1" max="5" value="${S.confA||P.conf}"><div class="rlbl"><span>${t("low")}</span><span>${t("high")}</span></div>
  <label class="f">${t("rateT")}</label>${stars(S.rate||0)}
  <textarea id="sugg" data-do="txt" data-k="sugg" placeholder="${esc(t("suggPh"))}" style="margin-top:10px">${esc(S.sugg||"")}</textarea></section>`+
- `<section class="card ${S.certAt?"done":""}"><div class="hd"><span class="num">${S.certAt?ic("check"):num(3)}</span><h3>${t("certT")}</h3></div>${cert}</section>`+
+ `<section class="card ${fin?"done":""}"><div class="hd"><span class="num">${fin?ic("check"):num(3)}</span><h3>${S.test&&!passed?t("resT"):t("certT")}</h3></div>${cert}</section>`+
  stFoot(s)}
 
 function vMe(){const P=S.profile;
  return `<a class="back" href="#home">${ic(S.lang==="ar"?"fwd":"back")} ${t("home")}</a><h1 style="margin-bottom:16px">${t("mySpace")}</h1>
- <section class="card"><h3>${t("profile")}</h3><dl class="sum" style="margin-top:10px"><dt>${t("lName")}</dt><dd>${esc(P.name)}</dd><dt>${t("lRole")}</dt><dd>${esc(roleName(P.role))}</dd><dt>${t("lDiv")}</dt><dd>${esc(L(DIVS[P.div]))}</dd></dl></section>
+ <section class="card"><h3>${t("profile")}</h3><dl class="sum" style="margin-top:10px"><dt>${t("lName")}</dt><dd>${esc(P.name)}</dd><dt>${t("email")}</dt><dd>${esc(P.email||"—")}</dd><dt>${t("lRole")}</dt><dd>${esc(roleName(P.role))}</dd><dt>${t("lDiv")}</dt><dd>${esc(L(DIVS[P.div]))}</dd></dl></section>
  <section class="card"><h3 style="margin-bottom:12px">${t("myBadges")}</h3><div class="badges">${ST.map(s=>`<div class="bdg ${S.badges[s.k]?"on":""}"><div class="ic">${ic(s.ic)}</div>${L(s.b)}</div>`).join("")}</div></section>
  <section class="card"><h3 style="margin-bottom:12px">${t("myPrompts")}</h3>${S.saved.length?S.saved.map((x,i)=>`<div class="sv"><p>${esc(x.txt)}</p><div class="row"><button class="btn sm" data-do="svcopy" data-i="${i}">${ic("copy")} ${t("copy")}</button><button class="btn ghost sm" data-do="svdel" data-i="${i}">${t("del")}</button></div></div>`).join(""):`<p class="sub">${t("noPrompts")}</p>`}</section>
  <section class="card"><h3 style="margin-bottom:12px">${t("favs")}</h3>${S.fav.length?S.fav.map(i=>`<div class="sv"><p>${esc(L(LIB[i].p))}</p><div class="row"><button class="btn sm" data-do="lcopy" data-i="${i}">${ic("copy")} ${t("copy")}</button></div></div>`).join(""):`<p class="sub">${t("noFavs")}</p>`}</section>
@@ -611,7 +656,7 @@ function vMe(){const P=S.profile;
 
 function vPreview(){
  return `<a class="back" href="#home">${ic(S.lang==="ar"?"fwd":"back")} ${t("home")}</a><h1 style="margin-bottom:6px">${t("previewMode")}</h1>
- <section class="card"><label class="f" style="margin-top:0">${t("sigOpt")}</label><div class="sig">${[["principal","sigP"],["it","sigI"],["both","sigB"]].map(([k,l])=>`<button class="chip ${prevSign===k?"on":""}" data-do="psig" data-v="${k}">${t(l)}</button>`).join("")}</div><div id="certout"></div></section>`}
+ <section class="card"><div id="certout"></div></section>`}
 
 /* ---------- certificate (canvas) ---------- */
 let logoImg=null;
@@ -633,7 +678,7 @@ async function drawCert(d){
  x.fillStyle="#5b675b";x.font=F(400,36);x.fillText(t("certDid"),W/2,750);
  x.fillStyle="#18241a";x.font=F(800,56);x.fillText("RHHS AI Smart Staff – Level 1",W/2,830);
  x.fillStyle="#5b675b";x.font=F(400,32);x.fillText(t("certSub"),W/2,890);
- x.fillStyle="#2c522b";x.font=F(700,32);x.fillText(`${d.role} · ${d.div}   |   ${t("lScore")}: ${d.score}   |   ${d.date}`,W/2,960);
+ x.fillStyle="#2c522b";x.font=F(700,32);x.fillText(`${d.role} · ${d.div}   |   ${d.date}`,W/2,960);
  const sig=(cx,n1,n2)=>{x.strokeStyle="#8a6d2b";x.lineWidth=2;x.beginPath();x.moveTo(cx-230,1160);x.lineTo(cx+230,1160);x.stroke();x.fillStyle="#18241a";x.font=F(700,32);x.fillText(n1,cx,1210);x.fillStyle="#5b675b";x.font=F(400,28);x.fillText(n2,cx,1252)};
  const P=[L(T.pName),L(T.pTitle)],I=[L(T.sigI),L(T.school)];
  if(d.sign==="principal")sig(W/2,...P);else if(d.sign==="it")sig(W/2,...I);else{sig(ar?W-560:560,...P);sig(ar?560:W-560,...I)}
@@ -664,7 +709,7 @@ function render(){
  if(!S.profile){app.innerHTML=vOnboard()+foot();typeTitle();return}
  app.innerHTML=(VIEWS[r]||vHome)()+foot();
  if(r==="s7"&&S.certAt&&document.getElementById("certout"))showCert(false);
- if(r==="s7"&&S.certAt&&!S.sentAt&&!S.sendSt)sendResults();
+ if(r==="s7"&&(S.certAt||S.subAt)&&!S.sentAt&&!S.sendSt)sendResults();
 }
 const foot=()=>`<p class="foot"><span class="hand">${t("footHand")}</span>${t("footer")}<br>${t("tag")}</p>`;
 function rerender(){const y=scrollY;render();scrollTo(0,y)}
@@ -679,24 +724,23 @@ document.addEventListener("click",e=>{
  case "pconf":S.draft=S.draft||{};S.draft.conf=+d.v;keepDraft2();rerender();break;
  case "gostart":{const el=document.getElementById("sec1");if(el)el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});setTimeout(()=>{const n=document.getElementById("nm");n&&n.focus({preventScroll:true})},400);break}
  case "puse":S.draft=S.draft||{};S.draft.use=+d.v;keepDraft();rerender();break;
- case "ch":S.ans[id]=S.ans[id]||{};S.ans[id][i]=+d.o;save();checkBadges();rerender();break;
- case "reset":delete S.ans[id];save();rerender();break;
- case "tok":{const st=S.ans[id]=S.ans[id]||{sel:[],chk:0};const k=st.sel.indexOf(i);k>=0?st.sel.splice(k,1):st.sel.push(i);st.chk=0;save();rerender();break}
- case "tokchk":S.ans[id]=S.ans[id]||{sel:[],chk:0};S.ans[id].chk=1;save();checkBadges();rerender();break;
- case "mchk":S.ans[id]=S.ans[id]||{v:{},chk:0};S.ans[id].chk=1;save();checkBadges();rerender();break;
+ case "ch":S.ans[id]=S.ans[id]||{};if(S.ans[id][i]!=null)break;S.ans[id][i]=+d.o;save();checkBadges();rerender();break;
+  case "tok":{if(S.ans[id]&&S.ans[id].chk)break;const st=S.ans[id]=S.ans[id]||{sel:[],chk:0};const k=st.sel.indexOf(i);k>=0?st.sel.splice(k,1):st.sel.push(i);st.chk=0;save();rerender();break}
+ case "tokchk":if(!S.ans[id]||!S.ans[id].sel.length)break;S.ans[id].chk=1;save();checkBadges();rerender();break;
+ case "mchk":S.ans[id]=S.ans[id]||{v:{},chk:0};if(S.ans[id].chk)break;S.ans[id].chk=1;save();checkBadges();rerender();break;
  case "bsug":{const sug=(d.k==="F"||d.k==="T")?SUG[d.k]:SUG[S.profile.role][d.k];S.b[d.k]=L(sug[+d.j]);save();rerender();break}
  case "bcopy":copyText(builderPrompt());break;
- case "bsave":{const p=builderPrompt();if(p){S.saved.unshift({txt:p,at:Date.now()});save();toast(t("savedT"));checkBadges();rerender()}break}
+ case "bsave":{const p=builderPrompt();if(p){if(S.bdScore==null)S.bdScore=craftCheck(p).filter(Boolean).length;S.saved.unshift({txt:p,at:Date.now()});save();toast(t("savedT"));checkBadges();rerender()}break}
  case "bclear":S.b={};save();rerender();break;
- case "mkchk":{const txt=document.getElementById("mk"+i).value;const f=craftCheck(txt);S.mk[i]={txt,f,sc:f.filter(Boolean).length};save();checkBadges();rerender();break}
+ case "mkchk":{if(S.mk[i])break;const txt=document.getElementById("mk"+i).value;if(txt.trim().length<5){toast(t("mkEmpty"));break}const f=craftCheck(txt);S.mk[i]={txt,f,sc:f.filter(Boolean).length};save();checkBadges();rerender();break}
  case "lf":S.lf=d.v;save();rerender();break;
- case "fav":{const k=S.fav.indexOf(i);k>=0?S.fav.splice(k,1):S.fav.push(i);S.libUsed=1;save();checkBadges();rerender();break}
- case "lcopy":copyText(L(LIB[i].p));S.libUsed=1;save();checkBadges();if(route()==="s5")rerender();break;
+ case "fav":{const k=S.fav.indexOf(i);k>=0?S.fav.splice(k,1):(S.fav.push(i),S.libN=(S.libN||0)+1);S.libUsed=1;save();checkBadges();rerender();break}
+ case "lcopy":copyText(L(LIB[i].p));S.libUsed=1;S.libN=(S.libN||0)+1;save();checkBadges();if(route()==="s5")rerender();break;
  case "ledit":libEdit=i;rerender();break;
- case "lsave":{const v=document.getElementById("le"+i).value.trim();if(v){S.saved.unshift({txt:v,at:Date.now()});S.libUsed=1;save();toast(t("savedT"))}libEdit=-1;checkBadges();rerender();break}
- case "tstart":{const qs=testQs();S.run={qs,i:0,picks:[],cur:null,ord:qs.map(q=>shuffle(QZ[q].o.map((_,j)=>j)))};save();rerender();break}
+ case "lsave":{const v=document.getElementById("le"+i).value.trim();if(v){S.saved.unshift({txt:v,at:Date.now()});S.libUsed=1;S.libN=(S.libN||0)+1;save();toast(t("savedT"))}libEdit=-1;checkBadges();rerender();break}
+ case "tstart":{if(S.test)break;const qs=testQs();S.run={qs,i:0,picks:[],cur:null,ord:qs.map(q=>shuffle(QZ[q].o.map((_,j)=>j)))};save();rerender();break}
  case "tpick":S.run.cur=+d.o;S.run.picks[S.run.i]=+d.o;save();rerender();break;
- case "tnext":{const R=S.run;R.i++;R.cur=null;if(R.i>=R.qs.length){const sc=R.picks.filter(p=>p===0).length,pass=sc/R.qs.length>=.8;const best=Math.max(sc,(S.test&&S.test.best)||0);S.test={best,pass:!!((S.test&&S.test.pass)||pass),last:sc,at:Date.now()};save();if(pass)confetti();checkBadges()}save();rerender();break}
+ case "tnext":{const R=S.run;R.i++;R.cur=null;if(R.i>=R.qs.length){const sc=R.picks.filter(p=>p===0).length,pass=sc/R.qs.length>=.8;S.test={best:sc,pass,last:sc,at:Date.now()};save();if(pass)confetti();checkBadges()}save();rerender();break}
  case "rate":S.rate=+d.v;save();rerender();break;
  case "cmake":S.certAt=S.certAt||Date.now();save();checkBadges();rerender();confetti();break;
  case "csave":saveCert();break;
@@ -708,13 +752,15 @@ document.addEventListener("click",e=>{
  case "resetyes":{const lang=S.lang;S={lang,ans:{},saved:[],fav:[],badges:{},b:{},mk:{},pledge:[]};resetAsk=false;save();location.hash="home";render();break}
  case "psig":prevSign=d.v;rerender();break;
  case "sendagain":S.sendSt=null;save();sendResults();break;
+ case "submitres":S.subAt=S.subAt||Date.now();save();checkBadges();rerender();break;
+ case "em7":{const v=(document.getElementById("em7").value||"").trim();if(emailOk(v)){S.profile.email=v.toLowerCase();save();rerender()}else document.getElementById("em7err").innerHTML=`<p class="err">${t("emailErr")}</p>`;break}
  }
 });
-function keepDraft2(){const nm=document.getElementById("nm"),dv=document.getElementById("dv");S.draft=S.draft||{};if(nm)S.draft.name=nm.value;if(dv)S.draft.div=dv.value;save()}
-function keepDraft(){const nm=document.getElementById("nm"),dv=document.getElementById("dv"),cf=document.getElementById("cf");S.draft=S.draft||{};if(nm)S.draft.name=nm.value;if(dv)S.draft.div=dv.value;if(cf)S.draft.conf=+cf.value;save()}
+function keepDraft2(){const nm=document.getElementById("nm"),dv=document.getElementById("dv"),em=document.getElementById("em");S.draft=S.draft||{};if(nm)S.draft.name=nm.value;if(em)S.draft.email=em.value;if(dv)S.draft.div=dv.value;save()}
+function keepDraft(){const nm=document.getElementById("nm"),dv=document.getElementById("dv"),cf=document.getElementById("cf"),em=document.getElementById("em");S.draft=S.draft||{};if(nm)S.draft.name=nm.value;if(em)S.draft.email=em.value;if(dv)S.draft.div=dv.value;if(cf)S.draft.conf=+cf.value;save()}
 document.addEventListener("input",e=>{const el=e.target;
  if(el.id==="cf"){document.getElementById("cfv").textContent=num(el.value);keepDraft();return}
- if(el.id==="nm"){keepDraft();return}
+ if(el.id==="nm"||el.id==="em"){keepDraft();return}
  const d=el.dataset||{};
  if(d.do==="bin"){S.b[d.k]=el.value;save();const p=builderPrompt(),f=craftCheck(p);document.getElementById("pvbox").innerHTML=pvInner(p,f,f.filter(Boolean).length);return}
  if(d.do==="lq"){libQ=el.value;document.getElementById("lib").innerHTML=libList();return}
@@ -731,6 +777,8 @@ function formParams(){const P=S.profile,F=FORM_FIELDS,q=new URLSearchParams();
  q.set(F.name,P.name);q.set(F.role,FORM_ROLE[P.role]||"");q.set(F.division,(DIVS[P.div]||{}).en||"");
  if(S.test)q.set(F.score,String(S.test.best));q.set(F.confBefore,String(P.conf));q.set(F.confAfter,String(S.confA||P.conf));
  if(S.rate)q.set(F.rating,String(S.rate));const rs=[S.refl,S.sugg].map(x=>(x||"").trim()).filter(Boolean).join(" | ");if(rs)q.set(F.reflection,rs);
+ const sc=stationScores(),add=(k,v)=>{if(F[k])q.set(F[k],String(v))};
+ add("email",P.email||"");add("s1",sc.s1);add("s2",sc.s2);add("s3",sc.s3);add("s4",sc.s4);add("s5",sc.s5);
  return q}
 async function sendResults(){if(!FORM_URL||!S.profile||S.sentAt)return;S.sendSt="sending";save();
  try{await fetch(FORM_URL.replace(/\/viewform.*$/,"/formResponse"),{method:"POST",mode:"no-cors",body:formParams()});S.sentAt=Date.now();S.sendSt="ok"}
@@ -743,12 +791,13 @@ function rsText(){return [S.refl,S.sugg].map(x=>(x||"").trim()).filter(Boolean).
 function updSum(){const dl=document.getElementById("sum");if(!dl)return;const dd=dl.querySelectorAll("dd");if(dd.length<8)return;dd[5].textContent=S.confA?String(S.confA):"—";dd[7].textContent=rsText();const fl=document.getElementById("formlink");if(fl)fl.href=formLink()}
 document.addEventListener("change",e=>{const el=e.target,d=el.dataset||{};
  if(el.id==="dv"){keepDraft();return}
- if(d.do==="msel"){const st=S.ans[d.id]=S.ans[d.id]||{v:{},chk:0};st.v[+d.i]=el.value;st.chk=0;save();rerender();return}
+ if(d.do==="msel"){const st=S.ans[d.id]=S.ans[d.id]||{v:{},chk:0};if(st.chk)return;st.v[+d.i]=el.value;st.chk=0;save();rerender();return}
  if(d.do==="pl"){S.pledge[+d.i]=el.checked;save();rerender();return}
 });
 document.addEventListener("submit",e=>{if(e.target.id!=="onb")return;e.preventDefault();keepDraft();const p=S.draft||{};
- if(!(p.name||"").trim()||!p.role||p.div===""||p.div==null){document.getElementById("onberr").innerHTML=`<p class="err">${t("fill")}</p>`;return}
- S.profile={name:p.name.trim(),role:p.role,div:+p.div,use:p.use??null,conf:p.conf||3,at:Date.now()};delete S.draft;save();location.hash="home";render();scrollTo(0,0)});
+ if(!(p.name||"").trim()||!(p.email||"").trim()||!p.role||p.div===""||p.div==null){document.getElementById("onberr").innerHTML=`<p class="err">${t("fill")}</p>`;return}
+ if(!emailOk(p.email)){document.getElementById("onberr").innerHTML=`<p class="err">${t("emailErr")}</p>`;return}
+ S.profile={name:p.name.trim(),email:p.email.trim().toLowerCase(),role:p.role,div:+p.div,use:p.use??null,conf:p.conf||3,at:Date.now()};delete S.draft;save();location.hash="home";render();scrollTo(0,0)});
 
 render();dl();
 }
